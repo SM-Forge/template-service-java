@@ -12,5 +12,6 @@ WORKDIR /app
 ENV PORT=8080 JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=75"
 COPY --from=build /app/target/app.jar ./app.jar
 EXPOSE 8080
-USER nonroot
+# distroless "nonroot"; numeric so Kubernetes runAsNonRoot can verify it
+USER 65532:65532
 CMD ["app.jar"]
